@@ -40,5 +40,13 @@ namespace МодульныйЭкзамен02_07_26
         {
             this.towns = town;
         }
+        public void up_sort()
+        {
+
+        }
+        public void save_file()
+        {
+
+        }
     }
 }
