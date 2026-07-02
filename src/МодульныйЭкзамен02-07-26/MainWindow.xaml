@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Главное окно приложения" Height="450" Width="800">
     <Grid>
-        <TextBlock HorizontalAlignment="Left" Margin="25,25,0,0" TextWrapping="Wrap" Text="Введитеколичество объектов массива (повторная отправка обнуляет текущий массив)" VerticalAlignment="Top"/>
+        <TextBlock HorizontalAlignment="Left" Margin="25,25,0,0" TextWrapping="Wrap" Text="Введитеколичество объектов массива (задаётся 1 раз)" VerticalAlignment="Top"/>
         <TextBox x:Name="txtCount" HorizontalAlignment="Left" Margin="25,46,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
         <TextBlock HorizontalAlignment="Left" Margin="25,122,0,0" TextWrapping="Wrap" Text="Введите данные объекта массива" VerticalAlignment="Top"/>
         <TextBlock HorizontalAlignment="Left" Margin="25,147,0,0" TextWrapping="Wrap" Text="Название" VerticalAlignment="Top"/>

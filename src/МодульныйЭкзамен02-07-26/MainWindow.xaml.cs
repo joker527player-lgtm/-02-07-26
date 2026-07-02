@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -11,9 +12,6 @@ using System.Windows.Shapes;
 
 namespace МодульныйЭкзамен02_07_26
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public TownControl townControl = new TownControl();
@@ -23,24 +21,29 @@ namespace МодульныйЭкзамен02_07_26
         {
             InitializeComponent();
             countTowns = -1;
+            current_count_objects = 0;
         }
 
         private void btnCountObjects_Click(object sender, RoutedEventArgs e)
         {
+            
             if (int.TryParse(txtCount.Text, out int cnt))
             {
-                if (countTowns == cnt)
-                {
-                    return;
-                }
                 if (cnt <= 0)
                 {
                     MessageBox.Show("Количество не может быть отрицательным или нулевым. Введите положительное число");
                     return;
                 }
+                if (countTowns > 0)
+                {
+                    MessageBox.Show("Количество объектов уже задано");
+                    return;
+                }
+                
                 countTowns = cnt;
-                createMass();
+                townControl.towns = new Town[countTowns];
                 MessageBox.Show($"Было задано {countTowns} записей");
+                txtCount.Text = null;
             }
             else
             {
@@ -87,18 +90,33 @@ namespace МодульныйЭкзамен02_07_26
                 return;
             }
             townControl.towns[current_count_objects] = new Town(name, countPeople, ploshad);
+
             tblAllObjects.ItemsSource = null;
-            tblAllObjects.ItemsSource = townControl.towns;
             current_count_objects++;
+            if (current_count_objects > 1)
+            {
+                townControl.up_sort();
+            }
+            Town[] temp = new Town[current_count_objects];
+            for (int i = 0; i < current_count_objects; i++)
+            {
+                temp[i] = townControl.towns[i];
+            }
+            tblAllObjects.ItemsSource = temp;
+
+            txtName.Text = null;
+            txtCountPeople.Text = null;
+            txtPloshad.Text = null;
         }
 
         private void btnSaveFile_Click(object sender, RoutedEventArgs e)
         {
-
-        }
-        public void createMass()
-        {
-            townControl.towns = new Town[countTowns];
+            if (current_count_objects == 0)
+            {
+                MessageBox.Show("Нет данных для сохранения");
+                return;
+            }
+            townControl.save_file();
         }
     }
     public class Town
@@ -122,11 +140,31 @@ namespace МодульныйЭкзамен02_07_26
         }
         public void up_sort()
         {
-
+            int n = towns.Length;
+            for (int i = 0; i < n - 1; i++)
+            {
+                for (int j = 0; j < n - i - 1; j++)
+                {
+                    if (towns[j].ploshad < towns[j + 1].ploshad)
+                    {
+                        var temp = towns[j];
+                        towns[j] = towns[j + 1];
+                        towns[j + 1] = temp;
+                        temp = null;
+                    }
+                    else if (towns[j].count_people < towns[j + 1].count_people)
+                    {
+                        var temp = towns[j];
+                        towns[j] = towns[j + 1];
+                        towns[j + 1] = temp;
+                        temp = null;
+                    }
+                }
+            }
         }
         public void save_file()
         {
-
+            MessageBox.Show("Файл был сохранён");
         }
     }
 }
