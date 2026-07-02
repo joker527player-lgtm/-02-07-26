@@ -118,14 +118,14 @@ namespace МодульныйЭкзамен02_07_26
             townControl.save_file();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void btsSort_Click(object sender, RoutedEventArgs e)
         {
             if (!(current_count_objects > 1))
             {
                 MessageBox.Show("Сортировать одну запись нельзя");
                 return;
             }
-            townControl.up_sort(current_count_objects);
+            townControl.up_sort();
             tblAllObjects.ItemsSource = null;
             Town[] temp = new Town[current_count_objects];
             for (int i = 0; i < current_count_objects; i++)
@@ -155,21 +155,21 @@ namespace МодульныйЭкзамен02_07_26
         {
             
         }
-        public void up_sort(int current_count)
+        public void up_sort()
         {
-            int n = current_count;
+            int n = towns.Length;
             for (int i = 0; i < n - 1; i++)
             {
-                for (int j = 0; j > n - i - 1; j++)
+                for (int j = 0; j < n - i - 1; j++)
                 {
-                    if (towns[j].ploshad < towns[j + 1].ploshad)
+                    if (towns[j].ploshad > towns[j + 1].ploshad)
                     {
                         var temp = towns[j];
                         towns[j] = towns[j + 1];
                         towns[j + 1] = temp;
                         temp = null;
                     }
-                    else if (towns[j].count_people < towns[j + 1].count_people)
+                    else if (towns[j].count_people > towns[j + 1].count_people)
                     {
                         var temp = towns[j];
                         towns[j] = towns[j + 1];

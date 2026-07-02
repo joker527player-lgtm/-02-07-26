@@ -29,7 +29,7 @@
                 </TransformGroup>
             </DataGrid.RenderTransform>
         </DataGrid>
-        <Button Content="Отсортировать" HorizontalAlignment="Left" Margin="25,246,0,0" VerticalAlignment="Top" Click="Button_Click"/>
+        <Button x:Name="btnSort" Content="Отсортировать" HorizontalAlignment="Left" Margin="25,246,0,0" VerticalAlignment="Top" Click="btsSort_Click"/>
 
     </Grid>
 </Window>
