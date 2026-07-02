@@ -122,7 +122,7 @@ namespace МодульныйЭкзамен02_07_26
         {
             if (!(current_count_objects > 1))
             {
-                MessageBox.Show("Сортировать одну запись нельзя");
+                MessageBox.Show("Сортировать нечего");
                 return;
             }
             townControl.up_sort();
