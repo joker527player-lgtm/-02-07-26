@@ -93,15 +93,14 @@ namespace МодульныйЭкзамен02_07_26
 
             tblAllObjects.ItemsSource = null;
             current_count_objects++;
-            if (current_count_objects > 1)
-            {
-                townControl.up_sort();
-            }
+            
+
             Town[] temp = new Town[current_count_objects];
             for (int i = 0; i < current_count_objects; i++)
             {
                 temp[i] = townControl.towns[i];
             }
+
             tblAllObjects.ItemsSource = temp;
 
             txtName.Text = null;
@@ -117,6 +116,24 @@ namespace МодульныйЭкзамен02_07_26
                 return;
             }
             townControl.save_file();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(current_count_objects > 1))
+            {
+                MessageBox.Show("Сортировать одну запись нельзя");
+                return;
+            }
+            townControl.up_sort(current_count_objects);
+            tblAllObjects.ItemsSource = null;
+            Town[] temp = new Town[current_count_objects];
+            for (int i = 0; i < current_count_objects; i++)
+            {
+                temp[i] = townControl.towns[i];
+            }
+
+            tblAllObjects.ItemsSource = temp;
         }
     }
     public class Town
@@ -138,12 +155,12 @@ namespace МодульныйЭкзамен02_07_26
         {
             
         }
-        public void up_sort()
+        public void up_sort(int current_count)
         {
-            int n = towns.Length;
+            int n = current_count;
             for (int i = 0; i < n - 1; i++)
             {
-                for (int j = 0; j < n - i - 1; j++)
+                for (int j = 0; j > n - i - 1; j++)
                 {
                     if (towns[j].ploshad < towns[j + 1].ploshad)
                     {
@@ -164,7 +181,15 @@ namespace МодульныйЭкзамен02_07_26
         }
         public void save_file()
         {
-            MessageBox.Show("Файл был сохранён");
+            int n = towns.Length;
+            string words = "Название города      Население Площадь\n";
+            for (int i = 0; i < n; i++)
+            {
+                words += $"{towns[i].name, -20} {towns[i].count_people, -9} {towns[i].ploshad}\n";
+            }
+            File.Delete("file.txt");
+            File.WriteAllText("file.txt", words);
+            MessageBox.Show("Файл был сохранён по пути: \\src\\МодульныйЭкзамен02-07-26\\bin\\Debug\\net10.0-windows\\file.txt");
         }
     }
 }
