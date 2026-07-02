@@ -21,4 +21,24 @@ namespace МодульныйЭкзамен02_07_26
             InitializeComponent();
         }
     }
+    public class Town
+    {
+        public string name { get; set; }
+        public int count_people { get; set; }
+        public float ploshad { get; set; }
+        public Town(string name, int count_people, float ploshad)
+        {
+            this.name = name;
+            this.count_people = count_people;
+            this.ploshad = ploshad;
+        }
+    }
+    public class TownControl
+    {
+        public Town[] towns { get; set; }
+        public TownControl(Town[] town)
+        {
+            this.towns = town;
+        }
+    }
 }
