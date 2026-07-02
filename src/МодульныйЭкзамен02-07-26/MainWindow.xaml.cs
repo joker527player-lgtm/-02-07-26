@@ -16,9 +16,44 @@ namespace МодульныйЭкзамен02_07_26
     /// </summary>
     public partial class MainWindow : Window
     {
+        public TownControl townControl { get; set; }
+        public int countTowns { get; set; }
         public MainWindow()
         {
             InitializeComponent();
+            countTowns = 0;
+        }
+
+        private void btnCountObjects_Click(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(txtCount.Text, out int cnt))
+            {
+                if (countTowns == cnt)
+                {
+                    return;
+                }
+                if (cnt <= 0)
+                {
+                    MessageBox.Show("Количество не может быть отрицательным или нулевым. Введите положительное число");
+                    return;
+                }
+                countTowns = cnt;
+                MessageBox.Show($"Было задано {countTowns} записей");
+            }
+            else
+            {
+                MessageBox.Show("Некорректный ввод количества. Введите целое положительное число");
+            }
+        }
+
+        private void btnCreateObject_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnSaveFile_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
     public class Town
